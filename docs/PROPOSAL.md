@@ -1,6 +1,6 @@
 # Đề Xuất Đồ Án Cuối Kỳ (Project Proposal)
 
-**Tên đề tài:** BookStore3P — Hệ thống Bán sách Trực tuyến theo Kiến trúc Microservices  
+**Tên đề tài:** BookStore3P — Hệ thống Cửa hàng Sách Trực tuyến theo Kiến trúc Microservices  
 **Môn học:** Kiến trúc Hướng Dịch vụ (504070) — HK1/2026-2027  
 **Khoa:** Công nghệ Thông tin — Trường Đại học Tôn Đức Thắng  
 

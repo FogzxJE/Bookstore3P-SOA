@@ -11,7 +11,7 @@ def test_public_catalog_list_search_and_filters(http_client: httpx.Client) -> No
     all_books = http_client.get("/api/v1/books", params={"page": 1, "page_size": 20})
     assert all_books.status_code == 200
     body = all_books.json()
-    assert body["total"] >= 18
+    assert body["total"] >= 60
     sample = body["items"][0]
 
     search_res = http_client.get("/api/v1/books", params={"q": sample["isbn"]})

@@ -20,17 +20,17 @@ Tài liệu này mô tả chiến lược kiểm thử, bộ test E2E trong thư
 
 ## 2. Kết quả chạy kiểm thử E2E thực tế
 
-- **Thời điểm chạy sau bản sửa cuối cùng**: `2026-11-26 19:53` (GMT+7)
+- **Thời điểm chạy sau bản sửa cuối cùng**: `2026-11-28 09:41` (GMT+7)
 - **Môi trường thực thi**: `Windows (win32)` · `Python 3.13.2` · `pytest-8.3.4` · `httpx-0.28.1` · Toàn bộ `10/10` container Docker ở trạng thái `running (healthy)`
 - **Lệnh đã chạy**: `python -m pytest tests -v --tb=short`
-- **Tổng kết**: **`14 passed in 13.45s` (`14/14 PASS`, `0 FAILED`, `0 ERROR`, `0 SKIPPED`)**
+- **Tổng kết**: **`14 passed in 13.26s` (`14/14 PASS`, `0 FAILED`, `0 ERROR`, `0 SKIPPED`)**
 
 | Mã TC | Tệp / Hàm kiểm thử | Kịch bản & Điều kiện kiểm chứng | Trạng thái |
 | --- | --- | --- | --- |
 | `TC-01` | `tests/test_01_auth_rbac.py::test_gateway_blocks_internal_endpoints` | Gọi `GET /internal/orders/...` và `POST /internal/inventory/reserve` qua Gateway → trả `403` | `PASS` |
 | `TC-02` | `tests/test_01_auth_rbac.py::test_register_duplicate_login_wrong_password_and_rbac` | Đăng ký (`201`), trùng email (`409 EMAIL_EXISTS`), sai mật khẩu (`401`), Customer gọi API Admin (`403`), Admin gọi thành công (`200`) | `PASS` |
 | `TC-03` | `tests/test_01_auth_rbac.py::test_profile_and_address_crud` | Xem/cập nhật hồ sơ cá nhân, thêm/liệt kê/xóa địa chỉ mặc định | `PASS` |
-| `TC-04` | `tests/test_02_catalog.py::test_public_catalog_list_search_and_filters` | Liệt kê 5 thể loại, 5 NXB, ≥18 sách; tìm theo từ khóa/ISBN; lọc & sắp xếp tăng giá | `PASS` |
+| `TC-04` | `tests/test_02_catalog.py::test_public_catalog_list_search_and_filters` | Liệt kê 5 thể loại, 5 NXB, ≥60 sách; tìm theo từ khóa/ISBN; lọc & sắp xếp tăng giá | `PASS` |
 | `TC-05` | `tests/test_02_catalog.py::test_admin_create_book_and_adjust_inventory` | Admin tạo sách (`201`), tăng tồn kho theo `delta` và đặt tồn kho tuyệt đối | `PASS` |
 | `TC-06` | `tests/test_03_order_cod_lifecycle.py::test_cart_shipping_and_cod_full_delivery_lifecycle` | Thêm giỏ → tính ship TP.HCM (`18.000 ₫`) → đặt COD (`CONFIRMED`, xóa giỏ, trừ kho, vận đơn `READY_TO_SHIP`) → Admin cập nhật chặng `PICKED_UP` → `IN_TRANSIT` → `OUT_FOR_DELIVERY` → `DELIVERED` → tự động chốt đơn `DELIVERED` & thanh toán `PAID` | `PASS` |
 | `TC-07` | `tests/test_04_vnpay_flow.py::test_vnpay_invalid_signature_rejected` | Return URL sai chữ ký (`400 INVALID_SIGNATURE`), IPN sai chữ ký (`RspCode="97"`), đơn giữ nguyên `PENDING_PAYMENT` | `PASS` |

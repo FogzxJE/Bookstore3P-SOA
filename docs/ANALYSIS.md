@@ -2,7 +2,7 @@
 
 ## 1. Phạm vi, mục tiêu và tác nhân
 
-**BookStore3P** là hệ thống cửa hàng bán sách trực tuyến được xây dựng theo kiến trúc **Microservices**, hỗ trợ thị trường sách Việt Nam với hai tuyến người dùng thực tế là **Khách hàng (Customer)** và **Quản trị viên (Admin)**, kết nối cổng thanh toán trực tuyến **VNPay Sandbox** hoặc thanh toán khi nhận hàng (**COD**).
+**BookStore3P** là hệ thống cửa hàng sách trực tuyến được xây dựng theo kiến trúc **Microservices**, hỗ trợ thị trường sách Việt Nam với hai tuyến người dùng thực tế là **Khách hàng (Customer)** và **Quản trị viên (Admin)**, kết nối cổng thanh toán trực tuyến **VNPay Sandbox** hoặc thanh toán khi nhận hàng (**COD**).
 
 Hệ thống tách bạch rõ **4 chức năng nghiệp vụ cốt lõi** và **các chức năng hỗ trợ**:
 - **4 Chức năng nghiệp vụ cốt lõi (Core Business Functions):**

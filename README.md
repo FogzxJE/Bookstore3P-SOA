@@ -1,4 +1,4 @@
-# BookStore3P — Hệ thống Bán sách Trực tuyến theo Kiến trúc Microservices (SOA)
+# BookStore3P — Hệ thống Cửa hàng Sách Trực tuyến theo Kiến trúc Microservices (SOA)
 
 Đồ án môn học **Kiến trúc Hướng Dịch vụ (504070)** — Khoa Công nghệ Thông tin, Trường Đại học Tôn Đức Thắng.
 
@@ -39,6 +39,13 @@
 
 ## 3. Yêu cầu cài đặt & Khởi chạy hệ thống
 
+### 3.0. Khởi chạy 1-Click (Khuyên dùng cho Windows & macOS)
+
+Chỉ cần cài sẵn **Docker Desktop**, sau đó nhấp đúp trực tiếp vào tệp tương ứng trong thư mục gốc `BookstoreSOA/`:
+- **Windows**: nhấp đúp **[start-windows.bat](start-windows.bat)** để khởi chạy (tự tạo `.env` từ `.env.example` nếu chưa có, tự bật Docker Desktop nếu đang tắt, build/chạy `10/10` container và tự mở trình duyệt `http://localhost:8080`). Khi xong nhấp đúp **[stop-windows.bat](stop-windows.bat)** để tắt hệ thống.
+- **macOS**: nhấp đúp **[start-mac.command](start-mac.command)** để khởi chạy và **[stop-mac.command](stop-mac.command)** để tắt hệ thống.
+  *(Lưu ý trên macOS: nếu tải dự án dạng file `.zip` khiến mất quyền thực thi hoặc bị Gatekeeper chặn lần đầu, chạy một lần trong Terminal: `chmod +x start-mac.command stop-mac.command`, hoặc giữ **Control + bấm chuột** → **Open**).*
+
 ### 3.1. Yêu cầu môi trường
 - **Docker Desktop** (kèm Docker Compose v2)
 - **Python 3.11+** (nếu chạy bộ kiểm thử tự động `pytest`)
@@ -63,7 +70,7 @@ docker compose up -d --build
 docker compose ps
 ```
 
-Toàn bộ `10/10` container được cấu hình `healthcheck` và thứ tự phụ thuộc `service_healthy`. Cơ sở dữ liệu tự động tạo 5 database/user từ `infra/postgres/init-databases.sql`, tạo bảng và nạp sẵn dữ liệu mẫu (`18` đầu sách thuộc `5` thể loại, `5` NXB và tài khoản mẫu).
+Toàn bộ `10/10` container được cấu hình `healthcheck` và thứ tự phụ thuộc `service_healthy`. Cơ sở dữ liệu tự động tạo 5 database/user từ `infra/postgres/init-databases.sql`, tạo bảng và nạp sẵn dữ liệu mẫu (`60` đầu sách thuộc `5` thể loại, `5` NXB và tài khoản mẫu).
 
 ---
 
